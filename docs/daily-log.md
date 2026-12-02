@@ -6,6 +6,29 @@
 
 ---
 
+## 2026-11-24 — Run 105 完成 10-epoch ResNet 基线
+
+### 进展
+
+- 最小修复训练 workflow：新增 seed 透传，将 exec/step 超时调整为 240/300 分钟，恢复训练退出码的真实失败传播，并确保失败后仍上传日志和可用产物。
+- 修复提交：`d6f6cc8`；GitHub Actions Run 105 全步骤成功，训练耗时约 3 小时 53 分。
+- ResNet-18 + concat、seed 42 在 WildTrack 完成 10/10 epoch；checkpoint、评估 JSON、训练日志、workflow 日志和可视化归档至 Release `v0.3.0-audit-checkpoints`。
+
+### 测试集结果
+
+| 指标 | 值 |
+|---|---:|
+| MODA | **0.8655** |
+| MODP | 0.7672 |
+| Precision | 0.9568 |
+| Recall | 0.9065 |
+| F1 | **0.9310** |
+| Localization error | 0.1164 m |
+| TP / FP / FN | 863 / 39 / 89 |
+| Val-selected threshold / NMS | 0.35 / 7.0 |
+
+相对同配置 5-epoch 结果，MODA +6.20pp、Recall +7.56pp、F1 +3.67pp，定位误差降低约 1.58cm。下一步应在用户授权后补跑同协议、同 seed、同 10-epoch 预算的 MobileNet-V2 + geo_confidence_v1；当前单种子、不等模型配置结果不能作为 fusion 消融或统计显著性结论。
+
 ## 2026-09-04 — Colab 训练管线修复 + 首组修正后测试集结果
 
 ### 进展

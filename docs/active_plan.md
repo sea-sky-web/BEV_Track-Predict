@@ -1,4 +1,4 @@
-> **2026-11-22 当前状态**：工作目录已切换至本审计分支。文档闭环见 [记录入口](README.md) 与 [本轮记录](iteration_records/20261122_documentation_closure.md)。下方 9 月计划是历史快照；现阶段唯一主要下一步是核实并保存 Run #101–104 产物，随后重新评估未解决问题。训练和模型代码未在本轮修改。
+> **2026-11-24 当前状态**：训练 workflow 的 seed、超时预算、真实失败传播和 `always()` 收尾已由提交 `d6f6cc8` 最小修复。Run #105 已以 ResNet-18 + concat、seed 42 完成 10/10 epoch，测试集 MODA 0.8655、MODP 0.7672、F1 0.9310；日志与产物已归档到 [Release v0.3.0-audit-checkpoints](https://github.com/sea-sky-web/BEV_Track-Predict/releases/tag/v0.3.0-audit-checkpoints)，正式记录见 `ai_runs/20261124_201837/`。下方 9 月计划是历史快照。现阶段唯一主要下一步是经用户授权后，以同协议补跑 MobileNet-V2 + geo_confidence_v1、seed 42、10 epoch，形成同预算配对比较。
 
 # Active Plan — 当前迭代
 
@@ -9,7 +9,7 @@
 
 ---
 
-## 当前状态：P0 修复完成，首轮重跑进行中
+## 当前状态：P0 修复完成，ResNet-18 同预算基线已完成
 
 ### 审计摘要
 
@@ -36,9 +36,9 @@
 
 ## 下一步：唯一主要动作
 
-**全量重跑 → 产出可进论文的新数字。**
+**同协议补跑 MobileNet-V2 + geo_confidence_v1、seed 42、10 epoch，先形成同预算配对比较。**
 
-P0 代码修复已全部完成（2026-09-03）。Colab 训练管线已修复（分支切换 + max_frames 默认值）。
+P0 代码修复已全部完成（2026-09-03）。Colab 训练管线已补齐分支切换、max_frames、seed、分层超时和真实失败传播。Run #105 已证明 ResNet-18 + concat 可在约 3 小时 53 分内完成 10 epoch；下一次 GPU 运行仍需用户单独授权。
 
 ### 首轮重跑结果（2026-09-04）
 

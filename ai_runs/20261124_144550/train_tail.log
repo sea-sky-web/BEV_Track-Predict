@@ -1,0 +1,23 @@
+# train_tail.log — 20261124_144550
+
+Training not performed in this archival iteration.
+
+Historical source log readback:
+
+Run 101 / ResNet-18 + concat / seed 42
+- Planned: 10 epochs
+- Completed: epochs 1–5 (`[Epoch 0]` through `[Epoch 4]`)
+- Epoch 6 started but did not complete
+- Last completed summary: loss=0.002944 bev=0.002159 img=0.000785 raw_pos_mse=0.044512 snr=0.342
+- Terminal condition: `TimeoutError: Timeout waiting for output` from `colab exec --timeout 7200`
+- GitHub workflow conclusion: success (misleading because the training step used `continue-on-error`)
+
+Run 103 / MobileNet-V2 + geo_confidence_v1 / seed 42
+- Planned: 10 epochs
+- Completed: epochs 1–9 (`[Epoch 0]` through `[Epoch 8]`)
+- Epoch 10 started but did not complete
+- Last completed summary: loss=0.002955 bev=0.002143 img=0.000812 raw_pos_mse=0.042917 snr=0.348
+- Terminal condition: `TimeoutError: Timeout waiting for output` from `colab exec --timeout 7200`
+- GitHub workflow conclusion: success (misleading because the training step used `continue-on-error`)
+
+Eval-only Runs 102 and 104 successfully read back fixed test metrics from the partial checkpoints. Run 104 visualization failed after numerical evaluation because the visualization script instantiated a model topology that did not match the checkpoint.
