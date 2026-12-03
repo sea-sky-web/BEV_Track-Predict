@@ -26,3 +26,7 @@
 ```bash
 python3 scripts/generate_paper_figures.py
 ```
+
+## Current detector architecture
+
+[`mvdet_style_architecture.svg`](mvdet_style_architecture.svg) is an original editable vector diagram based on the presentation structure of Figure 2 in Hou et al., *Multiview Detection with Feature Perspective Transformation* (ECCV 2020): https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123520001.pdf . It compares the repository's MobileNetV2 + `geo_confidence_v1` configuration with its ResNet18 + `concat` comparison. Tensor dimensions and connections were checked against `src/models.py` and `src/config.py` on the audit branch. It contains no performance claims.

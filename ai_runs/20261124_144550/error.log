@@ -1,0 +1,8 @@
+Archive operation completed without error.
+
+Historical source-run errors preserved in the Release workflow logs:
+- Run 101: training incomplete after five completed epochs; `TimeoutError: Timeout waiting for output`.
+- Run 103: training incomplete after nine completed epochs; `TimeoutError: Timeout waiting for output`.
+- Run 104: numerical evaluation succeeded; visualization failed with checkpoint/model topology mismatch.
+
+No checkpoint, artifact ZIP, or dataset file was committed to Git.

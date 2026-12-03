@@ -1,0 +1,29 @@
+Run 105 / workflow 45349295265
+Branch: docs/paper-readiness-audit
+Commit: d6f6cc8ddbecbd4344885c1b64cd4f1a3a54d415
+Configuration: WildTrack views 0-6, ResNet-18 + concat, seed=42, epochs=10, batch=1,
+SGD + OneCycleLR, lr=0.1, weight_decay=0.0005, max_frames=320, T4.
+
+epoch=0 train_loss=0.009318 snr=0.172
+epoch=1 train_loss=0.004842 snr=0.275
+epoch=2 train_loss=0.003861 snr=0.310
+epoch=3 train_loss=0.003328 snr=0.329
+epoch=4 train_loss=0.002943 snr=0.342
+epoch=5 train_loss=0.002613 snr=0.354
+epoch=6 train_loss=0.002342 snr=0.364
+epoch=7 train_loss=0.002081 snr=0.374
+epoch=8 train_loss=0.001872 snr=0.381
+epoch=9 train_loss=0.001740 bev_loss=0.001012 img_loss=0.000728 raw_pos_mse=0.020852 snr=0.385
+
+Validation frames 320-359 selected threshold=0.35 and nms_radius=7.0.
+Validation MODA=0.9039634146 F1=0.9509727626.
+
+Test frames 360-399:
+Precision=0.9567627494 Recall=0.9065126050 F1=0.9309600863
+MODA=0.8655462185 MODP=0.7671950459 localization_error_m=0.1164024771
+TP=863 FP=39 FN=89 GT=952
+loss=0.0033055418 bev_loss=0.0023721523 img_loss=0.0009333895
+params=32721668 model_size_mb=125.2352648
+
+Training, numerical evaluation, visualization, artifact upload, and Colab session cleanup all succeeded.
+Full log archived as Release asset r18_concat_e10_seed42_run105.train_exec.log.
