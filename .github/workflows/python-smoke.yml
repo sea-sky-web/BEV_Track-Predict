@@ -36,5 +36,6 @@ jobs:
             tests/test_metrics.py \
             tests/test_augmentation.py \
             tests/test_smoke_forward.py \
+            tests/test_colab_train_visualization_command.py \
             tests/test_loss.py \
             -v --tb=short

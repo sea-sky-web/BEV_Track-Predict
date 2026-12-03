@@ -135,6 +135,13 @@ def parse_args() -> argparse.Namespace:
         choices=["concat", "confidence", "confidence_v1", "confidence_v2", "geo_confidence_v1"],
         help="BEV fusion mode used by the checkpoint.",
     )
+    ap.add_argument(
+        "--bev_head_mode",
+        type=str,
+        default="auto",
+        choices=["auto", "mvdet", "dilated"],
+        help="BEV head topology used by the checkpoint; auto preserves legacy mapping.",
+    )
 
     ap.add_argument("--alpha", type=float, default=DEFAULT_ALPHA, help="Aux image loss weight")
     ap.add_argument("--loss_type", type=str, default=DEFAULT_LOSS_TYPE, choices=["mse", "focal"],
@@ -696,9 +703,15 @@ def main() -> Dict[str, float]:
         feat_ch=DEFAULT_FEAT_CH,
         add_coord=True,
         fusion_mode=args.fusion_mode,
+        bev_head_mode=args.bev_head_mode,
     )
     _load_model_weights(model, model_path, dev)
-    print(f"[MODEL] loaded weights from {model_path} backbone={args.backbone} fusion_mode={model.fusion_mode}")
+    print(
+        f"[MODEL] loaded weights from {model_path} backbone={args.backbone} "
+        f"fusion_mode={model.fusion_mode} "
+        f"bev_head_mode={model.bev_head_mode} "
+        f"(requested={model.bev_head_mode_requested})"
+    )
 
     map_kernel = build_gaussian_kernel_2d(args.map_ksize, args.map_sigma, device=dev)
     img_kernel = build_gaussian_kernel_2d(args.img_ksize, args.img_sigma, device=dev)
@@ -748,7 +761,19 @@ def main() -> Dict[str, float]:
         "det_moda_dist_m": float(args.det_moda_dist_m),
         "det_thresholds": args.det_thresholds,
     }
-    output_payload: Dict[str, object] = {**final_metrics, **extraction_config, "extraction_config": extraction_config}
+    topology_config = {
+        "backbone": args.backbone,
+        "fusion_mode": model.fusion_mode,
+        "bev_head_mode_requested": model.bev_head_mode_requested,
+        "bev_head_mode": model.bev_head_mode,
+    }
+    output_payload: Dict[str, object] = {
+        **final_metrics,
+        **extraction_config,
+        **topology_config,
+        "extraction_config": extraction_config,
+        "model_topology": topology_config,
+    }
 
     if args.report_detection:
         thresholds = parse_thresholds(args.det_thresholds)

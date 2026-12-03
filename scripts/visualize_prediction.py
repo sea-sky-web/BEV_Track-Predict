@@ -31,7 +31,7 @@ SCALE = 3
 
 def load_model_and_dataset(model_path, data_root, device="cuda",
                            fusion_mode=DEFAULT_FUSION_MODE, backbone=DEFAULT_BACKBONE,
-                           frame_start=0, max_frames=-1):
+                           bev_head_mode="auto", frame_start=0, max_frames=-1):
     from pathlib import Path
     data_root = Path(data_root)
     views = list(range(7))
@@ -75,13 +75,17 @@ def load_model_and_dataset(model_path, data_root, device="cuda",
         num_views=len(views), proj_mats=proj_mats.to(dev), reduced_hw=(hb, wb),
         feat_hw=feat_hw, device=dev, pretrained=False, backbone=backbone,
         feat_ch=DEFAULT_FEAT_CH, add_coord=True, fusion_mode=fusion_mode,
+        bev_head_mode=bev_head_mode,
     )
 
     payload = torch.load(model_path, map_location=dev, weights_only=False)
     state_dict = payload["model_state_dict"] if isinstance(payload, dict) and "model_state_dict" in payload else payload
     model.load_state_dict(state_dict, strict=True)
     model.eval()
-    print(f"[OK] Loaded model ({len(ds)} frames, fusion={fusion_mode})")
+    print(
+        f"[OK] Loaded model ({len(ds)} frames, fusion={model.fusion_mode}, "
+        f"bev_head={model.bev_head_mode})"
+    )
     return model, ds, dev
 
 
@@ -231,6 +235,9 @@ if __name__ == "__main__":
     parser.add_argument("--det_threshold", type=float, default=0.225)
     parser.add_argument("--fusion_mode", default=DEFAULT_FUSION_MODE)
     parser.add_argument("--backbone", default=DEFAULT_BACKBONE)
+    parser.add_argument(
+        "--bev_head_mode", default="auto", choices=["auto", "mvdet", "dilated"]
+    )
     args = parser.parse_args()
 
     if args.fps <= 0 or args.frame_start < 0 or args.max_frames == 0:
@@ -238,7 +245,7 @@ if __name__ == "__main__":
 
     model, ds, dev = load_model_and_dataset(
         args.model_path, args.data_root, args.device, args.fusion_mode, args.backbone,
-        args.frame_start, args.max_frames if args.video else -1)
+        args.bev_head_mode, args.frame_start, args.max_frames if args.video else -1)
 
     if args.video:
         visualize_video(model, ds, dev, args.output, args.max_frames, args.fps,
