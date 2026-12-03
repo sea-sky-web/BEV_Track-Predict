@@ -307,6 +307,8 @@ viz_cmd = [
     "--data_root",   str(data_root),
     "--output",      viz_dir,
     "--frame",       "0",
+    "--fusion_mode", args.fusion_mode,
+    "--backbone",    args.backbone,
 ]
 run(viz_cmd, cwd=str(REPO_DIR), check=False)
 
