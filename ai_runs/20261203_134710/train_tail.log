@@ -1,0 +1,25 @@
+Run 106 / workflow 47028777487
+Branch: docs/paper-readiness-audit
+Commit: e9eb189af321b6099b3338cba92c47cc530827a4
+Configuration: WildTrack views 0-6, MobileNet-V2 + geo_confidence_v1, seed=42,
+epochs=10, batch=1, SGD + OneCycleLR, lr=0.1, weight_decay=0.0005,
+max_frames=320, MSE, offset_weight=0.0, NVIDIA Tesla T4.
+
+All ten epochs completed. Final epoch summary:
+epoch=9 train_loss=0.002819 bev_loss=0.002007 img_loss=0.000812
+raw_pos_mse=0.040101 snr=0.353
+
+Validation frames 320-359 selected threshold=0.325 and nms_radius=6.0.
+Validation MODA=0.9390243902 F1=0.9689440994.
+
+Test frames 360-399:
+Precision=0.9379524302 Recall=0.9527310924 F1=0.9452840021
+MODA=0.8897058824 MODP=0.7738597015 localization_error_m=0.1130701493
+TP=907 FP=60 FN=45 GT=952
+loss=0.0030403250 bev_loss=0.0020383628 img_loss=0.0010019622
+params=5684241 model_size_mb=25.6378183
+
+Training, validation selection, fixed-hyperparameter test evaluation, artifact upload,
+and Colab session cleanup succeeded. Optional visualization failed because the script
+instantiated the default ResNet-18 + concat topology for a MobileNet-V2 +
+geo_confidence_v1 checkpoint. Full log is preserved in artifact bev-checkpoint-run106.
