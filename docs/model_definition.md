@@ -128,6 +128,16 @@ The improved default fusion is `confidence_v2`, which predicts per-view
 BEV-space attention weights from the joint multi-view representation. The
 legacy per-view confidence module remains available as `confidence_v1`.
 
+The BEV decoder is selected independently with `bev_head_mode`:
+
+- `auto` preserves the legacy topology (`concat` uses `MVDetMapClassifier`;
+  confidence-based fusion uses `BEVHeadDilated`).
+- `mvdet` and `dilated` explicitly select the decoder for controlled
+  fusion/head ablations.
+
+Training, evaluation, and visualization must use the same explicit setting
+for checkpoints created with a non-`auto` mode.
+
 The fusion input is:
 
 ```text

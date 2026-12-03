@@ -91,6 +91,9 @@ def parse_args():
     ap.add_argument("--fusion_mode", type=str, default=os.environ.get("FUSION_MODE", DEFAULT_FUSION_MODE),
                     choices=["concat", "confidence", "confidence_v1", "confidence_v2", "geo_confidence_v1"],
                     help="BEV 融合模式：concat、legacy confidence_v1 或 joint attention confidence_v2")
+    ap.add_argument("--bev_head_mode", type=str, default="auto",
+                    choices=["auto", "mvdet", "dilated"],
+                    help="BEV head：auto 保持旧拓扑，也可显式选择 mvdet 或 dilated")
     
     # 人体模型和损失
     ap.add_argument("--person_h", type=float, default=DEFAULT_PERSON_H,
@@ -360,9 +363,15 @@ def main():
         feat_ch=DEFAULT_FEAT_CH,
         add_coord=True,
         fusion_mode=args.fusion_mode,
+        bev_head_mode=args.bev_head_mode,
     )
     
-    print(f"[MODEL] {type(model).__name__} backbone={args.backbone} fusion_mode={model.fusion_mode}")
+    print(
+        f"[MODEL] {type(model).__name__} backbone={args.backbone} "
+        f"fusion_mode={model.fusion_mode} "
+        f"bev_head_mode={model.bev_head_mode} "
+        f"(requested={model.bev_head_mode_requested})"
+    )
     
     # ========== 5. 创建优化器和调度器 ==========
     print("\n[OPT] Creating optimizer and scheduler...")

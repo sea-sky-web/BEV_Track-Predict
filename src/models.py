@@ -15,6 +15,7 @@ from geometry import warp_perspective_torch
 
 BackboneName = Literal["resnet18", "resnet50", "mobilenet_v2"]
 FusionMode = Literal["concat", "confidence", "confidence_v1", "confidence_v2", "geo_confidence_v1"]
+BEVHeadMode = Literal["auto", "mvdet", "dilated"]
 
 
 def normalize_fusion_mode(fusion_mode: str) -> str:
@@ -22,6 +23,15 @@ def normalize_fusion_mode(fusion_mode: str) -> str:
     if fusion_mode == "confidence":
         return "confidence_v2"
     return fusion_mode
+
+
+def resolve_bev_head_mode(fusion_mode: str, bev_head_mode: str) -> str:
+    """Resolve the legacy-compatible BEV head independently of fusion."""
+    if bev_head_mode not in {"auto", "mvdet", "dilated"}:
+        raise ValueError(f"Unsupported bev_head_mode: {bev_head_mode}")
+    if bev_head_mode == "auto":
+        return "mvdet" if fusion_mode == "concat" else "dilated"
+    return bev_head_mode
 
 
 def _apply_mvdet_dilation(layer: nn.Sequential, previous_dilation: int, new_dilation: int) -> None:
@@ -462,6 +472,7 @@ class MVDetLikeNet(nn.Module):
         backbone: BackboneName = "resnet18",
         add_coord: bool = True,
         fusion_mode: FusionMode = "confidence_v2",
+        bev_head_mode: BEVHeadMode = "auto",
     ):
         """
         初始化 MVDetLikeNet
@@ -476,11 +487,13 @@ class MVDetLikeNet(nn.Module):
             backbone: 主干网络，resnet18 默认，resnet50 保留 legacy 复现实验
             add_coord: 是否添加坐标编码，默认 True
             fusion_mode: concat、confidence_v1 或 confidence_v2
+            bev_head_mode: auto 保持旧拓扑；也可显式选择 mvdet 或 dilated
         """
         super().__init__()
         fusion_mode = normalize_fusion_mode(fusion_mode)
         if fusion_mode not in {"concat", "confidence_v1", "confidence_v2", "geo_confidence_v1"}:
             raise ValueError(f"Unsupported fusion_mode: {fusion_mode}")
+        resolved_bev_head_mode = resolve_bev_head_mode(fusion_mode, bev_head_mode)
         if backbone not in {"resnet18", "resnet50", "mobilenet_v2"}:
             raise ValueError(f"Unsupported backbone: {backbone}")
         
@@ -489,6 +502,8 @@ class MVDetLikeNet(nn.Module):
         self.Hf, self.Wf = feat_hw
         self.add_coord = add_coord
         self.fusion_mode = fusion_mode
+        self.bev_head_mode_requested = bev_head_mode
+        self.bev_head_mode = resolved_bev_head_mode
         self.backbone_name = backbone
         
         # 共享的特征提取主干
@@ -547,7 +562,7 @@ class MVDetLikeNet(nn.Module):
             self.coord = None
         
         # BEV 融合预测头
-        if fusion_mode == "concat":
+        if self.bev_head_mode == "mvdet":
             self.bev_head = MVDetMapClassifier(in_ch=in_bev)
         else:
             self.bev_head = BEVHeadDilated(in_ch=in_bev, mid_ch=256)
@@ -637,6 +652,7 @@ def create_model(
     feat_ch: int = 512,
     add_coord: bool = True,
     fusion_mode: FusionMode = "confidence_v2",
+    bev_head_mode: BEVHeadMode = "auto",
 ) -> MVDetLikeNet:
     """
     工厂函数：创建完整的 MVDetLikeNet 模型
@@ -652,6 +668,7 @@ def create_model(
         feat_ch: 特征通道数
         add_coord: 是否添加坐标编码
         fusion_mode: BEV 融合模式
+        bev_head_mode: BEV head 模式；auto 保持旧 fusion/head 映射
         
     Returns:
         MVDetLikeNet: 初始化完成的模型
@@ -676,6 +693,7 @@ def create_model(
         backbone=backbone,
         add_coord=add_coord,
         fusion_mode=fusion_mode,
+        bev_head_mode=bev_head_mode,
     ).to(device)
     
     return model

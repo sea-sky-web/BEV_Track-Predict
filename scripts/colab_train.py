@@ -67,6 +67,9 @@ parser.add_argument("--fusion_mode", default="confidence_v2",
 parser.add_argument("--backbone", default="resnet18",
                     choices=["resnet18", "resnet50", "mobilenet_v2"],
                     help="Backbone network (resnet18 = MVDet baseline)")
+parser.add_argument("--bev_head_mode", default="auto",
+                    choices=["auto", "mvdet", "dilated"],
+                    help="BEV head (auto preserves the legacy fusion/head mapping)")
 parser.add_argument("--branch", default=None,
                     help="Git branch to checkout after clone (default: repo default branch)")
 args = parser.parse_args()
@@ -198,6 +201,7 @@ if args.epochs > 0:
     "--pretrained",             "true",
     "--backbone",               args.backbone,
     "--fusion_mode",            args.fusion_mode,
+    "--bev_head_mode",          args.bev_head_mode,
     "--augment",                "false",
     "--alpha",                  "1.0",
     "--optimizer",              "sgd",
@@ -239,6 +243,7 @@ val_cmd = [
     "--views",           "0,1,2,3,4,5,6",
     "--fusion_mode",     args.fusion_mode,
     "--backbone",        args.backbone,
+    "--bev_head_mode",   args.bev_head_mode,
     "--frame_start",     "320",
     "--max_frames",      "40",
     "--det_thresholds=-0.50,-0.25,-0.10,0.00,0.05,0.10,0.15,0.20,0.225,0.25,0.275,0.30,0.325,0.35,0.375,0.40,0.425,0.45,0.475,0.50,0.55,0.60",
@@ -276,6 +281,7 @@ eval_cmd = [
     "--views",           "0,1,2,3,4,5,6",
     "--fusion_mode",     args.fusion_mode,
     "--backbone",        args.backbone,
+    "--bev_head_mode",   args.bev_head_mode,
     "--frame_start",     "360",
     "--max_frames",      "40",
     f"--det_thresholds={best_thr}",
@@ -309,6 +315,7 @@ viz_cmd = [
     "--frame",       "0",
     "--fusion_mode", args.fusion_mode,
     "--backbone",    args.backbone,
+    "--bev_head_mode", args.bev_head_mode,
 ]
 run(viz_cmd, cwd=str(REPO_DIR), check=False)
 

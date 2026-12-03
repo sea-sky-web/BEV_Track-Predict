@@ -43,6 +43,10 @@ on:
         description: 'Backbone: resnet18 (MVDet baseline) / mobilenet_v2 (lightweight)'
         default: 'resnet18'
         required: false
+      bev_head_mode:
+        description: 'BEV head: auto (legacy-compatible) / mvdet / dilated'
+        default: 'auto'
+        required: false
       branch:
         description: 'Git branch to checkout on Colab (default: workflow trigger branch)'
         default: ''
@@ -167,7 +171,7 @@ jobs:
         run: |
           {
             BRANCH="${{ inputs.branch || github.ref_name }}"
-            echo "import sys; sys.argv = ['colab_train.py', '--epochs', '${{ inputs.epochs }}', '--bev_pos_weight', '${{ inputs.bev_pos_weight }}', '--max_frames', '${{ inputs.max_frames }}', '--loss_type', '${{ inputs.loss_type }}', '--offset_weight', '${{ inputs.offset_weight }}', '--fusion_mode', '${{ inputs.fusion_mode }}', '--backbone', '${{ inputs.backbone }}', '--seed', '${{ inputs.seed }}', '--branch', '${BRANCH}']"
+            echo "import sys; sys.argv = ['colab_train.py', '--epochs', '${{ inputs.epochs }}', '--bev_pos_weight', '${{ inputs.bev_pos_weight }}', '--max_frames', '${{ inputs.max_frames }}', '--loss_type', '${{ inputs.loss_type }}', '--offset_weight', '${{ inputs.offset_weight }}', '--fusion_mode', '${{ inputs.fusion_mode }}', '--backbone', '${{ inputs.backbone }}', '--bev_head_mode', '${{ inputs.bev_head_mode }}', '--seed', '${{ inputs.seed }}', '--branch', '${BRANCH}']"
             cat scripts/colab_train.py
           } | colab exec -s bev-train --timeout 14400 > train_exec.log 2>&1 &
           EXEC_PID=$!
