@@ -1,4 +1,8 @@
-> **2026-11-24 当前状态**：训练 workflow 的 seed、超时预算、真实失败传播和 `always()` 收尾已由提交 `d6f6cc8` 最小修复。Run #105 已以 ResNet-18 + concat、seed 42 完成 10/10 epoch，测试集 MODA 0.8655、MODP 0.7672、F1 0.9310；日志与产物已归档到 [Release v0.3.0-audit-checkpoints](https://github.com/sea-sky-web/BEV_Track-Predict/releases/tag/v0.3.0-audit-checkpoints)，正式记录见 `ai_runs/20261124_201837/`。下方 9 月计划是历史快照。现阶段唯一主要下一步是经用户授权后，以同协议补跑 MobileNet-V2 + geo_confidence_v1、seed 42、10 epoch，形成同预算配对比较。
+> **2026-12-04 当前状态（Asia/Shanghai）**：[Run 108](../ai_runs/20261203_185902/ai_context.md) 的 MobileNet-V2 + `concat` + `dilated` 在 T4 完成 10/10 epoch，测试 MODA 0.8645，F1 0.9327，可视化成功。相较同 backbone 与 head 类型的 [Run 106](../ai_runs/20261203_134710/ai_context.md)，MODA 低 2.52 个百分点。两轮均为 seed 42，各自使用验证集选出的阈值与 NMS。
+>
+> **唯一主要下一步**：经用户单独授权后，以同一训练预算运行 MobileNet-V2 + `confidence_v2` + `dilated`，与 Run 106 比较几何先验的贡献。下方为历史快照。
+>
+> **2026-11-24 历史状态**：训练 workflow 的 seed、超时预算、真实失败传播和 `always()` 收尾已由提交 `d6f6cc8` 最小修复。Run #105 已以 ResNet-18 + concat、seed 42 完成 10/10 epoch，测试集 MODA 0.8655、MODP 0.7672、F1 0.9310；日志与产物已归档到 [Release v0.3.0-audit-checkpoints](https://github.com/sea-sky-web/BEV_Track-Predict/releases/tag/v0.3.0-audit-checkpoints)，正式记录见 `ai_runs/20261124_201837/`。
 
 # Active Plan — 当前迭代
 

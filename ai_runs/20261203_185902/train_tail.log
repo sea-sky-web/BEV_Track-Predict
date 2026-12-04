@@ -1,0 +1,66 @@
+Run 108 / workflow 47091446438
+Branch: docs/paper-readiness-audit
+Commit: 0fedb15f2eb725c2c77ba9867a885cde94ee6cf3
+Artifact: bev-checkpoint-run108 (15723303235)
+Excerpts from train_exec.log: commands, final epoch, validation selection, fixed test results, and visualization.
+
+命令： /usr/bin/python3 scripts/train_main.py --data_root /content/BEV_Track-Predict/wildtrack --views 0,1,2,3,4,5,6 --epochs 10 --batch 1 --pretrained true --backbone mobilenet_v2 --fusion_mode concat --bev_head_mode dilated --augment false --alpha 1.0 --optimizer sgd --scheduler onecycle --lr_init 0.1 --max_frames 320 --seed 42 --weight_decay 0.0005 --freeze_backbone_epochs 0 --bev_pos_weight 1.0 --device cuda --log_every 20 --loss_type mse --offset_weight 0.0
+[SEED] seed=42
+[DEV] device=cuda, cuda_available=True
+[DEV] gpu=Tesla T4
+[CFG] kept_views=[0, 1, 2, 3, 4, 5, 6]
+
+[DATA] Creating dataset...
+[DATA] len(ds)=320, len(loader)=320
+[DATA] val: len(val_ds)=40, len(val_loader)=40
+[MODEL] MVDetLikeNet backbone=mobilenet_v2 fusion_mode=concat bev_head_mode=dilated (requested=dilated)
+[OPT] pretrained=True backbone=mobilenet_v2 optimizer=sgd scheduler=onecycle lr_init=0.1 max_lr=0.1 momentum=0.5 weight_decay=0.0005 freeze_backbone_epochs=0
+[LOSS] bev_pos_weight=1.0 bev_neg_weight=1.0 img_pos_weight=1.0 img_neg_weight=1.0
+=== Epoch 10/10 ===
+[step 3080] loss=0.002001 bev=0.001113 img=0.000888 raw_pos_mse=0.019929 raw_neg_mse=0.000130 snr=0.369 pred_raw=[-0.032,1.060] mean=0.019 max_gt=1.000 lr=0.00068
+[step 3100] loss=0.001507 bev=0.000806 img=0.000701 raw_pos_mse=0.016842 raw_neg_mse=0.000127 snr=0.392 pred_raw=[-0.035,1.030] mean=0.015 max_gt=1.000 lr=0.00047
+[step 3120] loss=0.002304 bev=0.001363 img=0.000940 raw_pos_mse=0.023254 raw_neg_mse=0.000182 snr=0.368 pred_raw=[-0.032,1.049] mean=0.021 max_gt=1.000 lr=0.00030
+[step 3140] loss=0.002385 bev=0.001828 img=0.000556 raw_pos_mse=0.052725 raw_neg_mse=0.000100 snr=0.340 pred_raw=[-0.032,1.153] mean=0.013 max_gt=1.000 lr=0.00017
+[step 3160] loss=0.002066 bev=0.001280 img=0.000786 raw_pos_mse=0.028418 raw_neg_mse=0.000140 snr=0.361 pred_raw=[-0.028,0.996] mean=0.017 max_gt=1.000 lr=0.00007
+[step 3180] loss=0.001890 bev=0.000953 img=0.000937 raw_pos_mse=0.017730 raw_neg_mse=0.000106 snr=0.370 pred_raw=[-0.037,1.062] mean=0.019 max_gt=1.000 lr=0.00002
+[Epoch 9] loss=0.002004 bev=0.001185 img=0.000818 raw_pos_mse=0.023603 snr=0.383
+[Val   9] loss=0.001938 bev=0.001279 snr=0.336
+[CKPT] saved outputs/train_multicam_mvdet_style_v3/model_epoch9.pth
+[CKPT] updated model_final.pth after epoch 9
+
+[SAVE] model_final.pth already saved per-epoch above.
+[OK] saved outputs/train_multicam_mvdet_style_v3/model_final.pth
+
+[OK] 训练完成
+命令： /usr/bin/python3 src/evaluate_main.py --data_root /content/BEV_Track-Predict/wildtrack --model_path /content/BEV_Track-Predict/outputs/train_multicam_mvdet_style_v3/model_final.pth --device cuda --report_detection --metrics_out /content/BEV_Track-Predict/outputs/val_results.json --views 0,1,2,3,4,5,6 --fusion_mode concat --backbone mobilenet_v2 --bev_head_mode dilated --frame_start 320 --max_frames 40 --det_thresholds=-0.50,-0.25,-0.10,0.00,0.05,0.10,0.15,0.20,0.225,0.25,0.275,0.30,0.325,0.35,0.375,0.40,0.425,0.45,0.475,0.50,0.55,0.60 --det_min_distances=3.0,4.0,5.0,6.0,7.0,8.0 --loss_type mse
+[BEST] nms=7.0, thr=0.300, precision=0.9841, recall=0.9451, f1=0.9642, moda=0.9299, modp=0.7824, loc_err_m=0.1088
+[SAVE] metrics saved to /content/BEV_Track-Predict/outputs/val_results.json
+
+[VAL] exit code: 0
+
+[VAL] Best on validation: threshold=0.3, NMS=7.0
+[VAL] Val MODA=0.9298780487804879, F1=0.9642301710730949
+命令： /usr/bin/python3 src/evaluate_main.py --data_root /content/BEV_Track-Predict/wildtrack --model_path /content/BEV_Track-Predict/outputs/train_multicam_mvdet_style_v3/model_final.pth --device cuda --report_detection --metrics_out /content/BEV_Track-Predict/outputs/eval_results.json --views 0,1,2,3,4,5,6 --fusion_mode concat --backbone mobilenet_v2 --bev_head_mode dilated --frame_start 360 --max_frames 40 --det_thresholds=0.3 --det_min_distances=7.0 --loss_type mse
+[BEST] nms=7.0, thr=0.300, precision=0.9264, recall=0.9391, f1=0.9327, moda=0.8645, modp=0.7472, loc_err_m=0.1264
+[SAVE] metrics saved to /content/BEV_Track-Predict/outputs/eval_results.json
+
+[EVAL] exit code: 0
+
+=== TEST RESULTS (fixed hyperparams from val) ===
+threshold=0.3, NMS=7.0
+det_moda: 0.8644957983193278
+det_modp: 0.7472353809307859
+det_precision: 0.9264248704663213
+det_recall: 0.9390756302521008
+det_f1: 0.9327073552425664
+det_moda_tp: 894.0
+det_moda_fp: 71.0
+det_moda_fn: 58.0
+=== END TEST RESULTS ===
+
+>>> /usr/bin/python3 scripts/visualize_prediction.py --model_path /content/BEV_Track-Predict/outputs/train_multicam_mvdet_style_v3/model_final.pth --data_root /content/BEV_Track-Predict/wildtrack --output /content/BEV_Track-Predict/outputs/visualization --frame 0 --fusion_mode concat --backbone mobilenet_v2 --bev_head_mode dilated
+[OK] Loaded model (400 frames, fusion=concat, bev_head=dilated)
+[OK] Saved: bev_prediction.png, bev_overlay.png
+raw logit range: [-0.0389, 0.9985]
+GT > 0.5: 38 pixels
+[OK] 全部完成
