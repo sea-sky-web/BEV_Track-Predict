@@ -1,6 +1,8 @@
-> **2026-12-04 当前状态（Asia/Shanghai）**：[Run 108](../ai_runs/20261203_185902/ai_context.md) 的 MobileNet-V2 + `concat` + `dilated` 在 T4 完成 10/10 epoch，测试 MODA 0.8645，F1 0.9327，可视化成功。相较同 backbone 与 head 类型的 [Run 106](../ai_runs/20261203_134710/ai_context.md)，MODA 低 2.52 个百分点。两轮均为 seed 42，各自使用验证集选出的阈值与 NMS。
+> **2026-12-06 当前状态（Asia/Shanghai）**：[Run 112](../ai_runs/20261206_162147/ai_context.md) 的 MobileNet-V2 + `confidence_v2` + `dilated` 在 T4 完成 10/10 epoch（`seed=42`），验证选参 `0.300 / 7.0`（与 [Run 108](../ai_runs/20261203_185902/ai_context.md) `concat` 完全一致），验证 MODA 0.9421，测试 MODA 0.8866，F1 0.9435，参数量 5.68M。同主干同检测头三点消融链闭环：`concat` → `confidence_v2` 减参 55.22%、测试 MODA +2.21 pp；`confidence_v2` → [Run 106](../ai_runs/20261203_134710/ai_context.md) `geo_confidence_v1` 验证 −0.30 pp、测试 +0.32 pp（单种子下无一致净增益，是否有效仍待多种子验证）。
 >
-> **唯一主要下一步**：经用户单独授权后，以同一训练预算运行 MobileNet-V2 + `confidence_v2` + `dilated`，与 Run 106 比较几何先验的贡献。下方为历史快照。
+> **唯一主要下一步**：经用户单独授权后，优先补跑 MobileNet-V2 + `confidence_v2` + `dilated`（Run 112）与 MobileNet-V2 + `geo_confidence_v1` + `dilated`（Run 106）在 `seed=1, 2` 下的同预算配对复验，直接检验几何增量（$C_4 - C_3$）的跨种子均值和符号（ResNet-18 + `concat` 主基线的多种子统计列为次级计划）。下方为历史快照。
+>
+> **2026-12-04 历史状态**：[Run 108](../ai_runs/20261203_185902/ai_context.md) 的 MobileNet-V2 + `concat` + `dilated` 在 T4 完成 10/10 epoch，测试 MODA 0.8645，F1 0.9327，可视化成功。相较同 backbone 与 head 类型的 [Run 106](../ai_runs/20261203_134710/ai_context.md)，MODA 低 2.52 个百分点。两轮均为 seed 42，各自使用验证集选出的阈值与 NMS。
 >
 > **2026-11-24 历史状态**：训练 workflow 的 seed、超时预算、真实失败传播和 `always()` 收尾已由提交 `d6f6cc8` 最小修复。Run #105 已以 ResNet-18 + concat、seed 42 完成 10/10 epoch，测试集 MODA 0.8655、MODP 0.7672、F1 0.9310；日志与产物已归档到 [Release v0.3.0-audit-checkpoints](https://github.com/sea-sky-web/BEV_Track-Predict/releases/tag/v0.3.0-audit-checkpoints)，正式记录见 `ai_runs/20261124_201837/`。
 
